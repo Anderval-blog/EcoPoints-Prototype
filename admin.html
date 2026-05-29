@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - EcoUCV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="navbar navbar-admin">
+        <div class="logo">
+            <span class="admin-tag">Admin Portal</span> 💼
+        </div>
+        <button class="menu-btn" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-profile desktop-only">
+            <span>Admin Central</span>
+            <div class="avatar-small" style="background-color: #37474F;">A</div>
+        </div>
+    </header>
+
+    <nav class="secondary-nav">
+        <ul class="sec-nav-links">
+            <li><a href="admin.html" class="active">Panel Global</a></li>
+            <li><a href="#facultades">Reporte por Facultades</a></li>
+            <li><a href="#estudiantes">Auditoría de Alumnos</a></li>
+            <li><a href="index.html" class="logout-link">🔒 Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <main class="dash-main admin-main">
+        <div class="admin-header">
+            <h2>Métricas e Impacto del Campus</h2>
+            <p>Monitoreo en tiempo real del programa de segregación inteligente.</p>
+        </div>
+
+        <section class="admin-stats-grid">
+            <div class="admin-stat-card">
+                <span class="a-icon">🌿</span>
+                <div class="a-data">
+                    <h3>1.4 Toneladas</h3>
+                    <p>Total Residuos Reciclados</p>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <span class="a-icon">🌳</span>
+                <div class="a-data">
+                    <h3>24 Árboles</h3>
+                    <p>Equivalente Salvado</p>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <span class="a-icon">🔋</span>
+                <div class="a-data">
+                    <h3>-420 kg CO₂</h3>
+                    <p>Huella Carbono Mitigada</p>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <span class="a-icon">👥</span>
+                <div class="a-data">
+                    <h3>1,840</h3>
+                    <p>Alumnos Activos esta semana</p>
+                </div>
+            </div>
+        </section>
+
+        <h3 class="section-title" id="facultades" style="margin-top: 2rem;">Rendimiento por Facultades</h3>
+        <section class="admin-faculty-card">
+            <div class="faculty-progress-row">
+                <div class="faculty-meta">
+                    <strong>💻 Ingeniería de Sistemas</strong>
+                    <span>650 kg</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 85%; background-color: var(--primary-green);"></div>
+                </div>
+            </div>
+
+            <div class="faculty-progress-row">
+                <div class="faculty-meta">
+                    <strong>🩺 Facultad de Medicina</strong>
+                    <span>420 kg</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 55%; background-color: #2196F3;"></div>
+                </div>
+            </div>
+
+            <div class="faculty-progress-row">
+                <div class="faculty-meta">
+                    <strong>⚖️ Derecho y Ciencias Políticas</strong>
+                    <span>210 kg</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 30%; background-color: #FF9800;"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="table-header-wrapper" id="estudiantes">
+            <h3 class="section-title">Auditoría de Registros por Estudiante</h3>
+            <input type="text" placeholder="🔍 Buscar código o alumno..." class="admin-search-bar" id="studentSearch" onkeyup="filterAdminTable()">
+        </div>
+
+        <section class="admin-table-container">
+            <table class="admin-table" id="adminTable">
+                <thead>
+                    <tr>
+                        <th>Alumno</th>
+                        <th>Código</th>
+                        <th>Facultad</th>
+                        <th>Total Depósitos</th>
+                        <th>EcoPts Otorgados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Carlos Mendoza Silva</strong></td>
+                        <td>72045581</td>
+                        <td>Ing. Sistemas</td>
+                        <td>57 envases</td>
+                        <td><span class="badge-pts">2,450 pts</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ana Lucía Torres</strong></td>
+                        <td>71948832</td>
+                        <td>Medicina Humana</td>
+                        <td>42 envases</td>
+                        <td><span class="badge-pts">1,800 pts</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Joel Ramírez Peralta</strong></td>
+                        <td>73041125</td>
+                        <td>Derecho</td>
+                        <td>19 envases</td>
+                        <td><span class="badge-pts">850 pts</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>María Fe Gonzales</strong></td>
+                        <td>74015599</td>
+                        <td>Ing. Sistemas</td>
+                        <td>88 envases</td>
+                        <td><span class="badge-pts">3,900 pts</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div class="admin-mobile-footer">
+        <span>Sesión Administrativa Activa</span>
+    </div>
+
+    <script>
+        // Menú hamburguesa móvil
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const secondaryNav = document.querySelector('.secondary-nav');
+
+            menuBtn.addEventListener('click', () => {
+                secondaryNav.classList.toggle('show');
+                menuBtn.classList.toggle('open');
+            });
+        });
+
+        // Buscador Dinámico de Alumnos en tiempo real
+        function filterAdminTable() {
+            const input = document.getElementById('studentSearch');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('adminTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                let showRow = false;
+                const tdName = tr[i].getElementsByTagName('td')[0];
+                const tdCode = tr[i].getElementsByTagName('td')[1];
+                
+                if (tdName || tdCode) {
+                    if (tdName.textContent.toLowerCase().indexOf(filter) > -1 || 
+                        tdCode.textContent.toLowerCase().indexOf(filter) > -1) {
+                        showRow = true;
+                    }
+                }
+                tr[i].style.display = showRow ? "" : "none";
+            }
+        }
+    </script>
+</body>
+</html>

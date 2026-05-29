@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escanear - EcoUCV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="navbar">
+        <div class="logo">
+            <strong>EcoPoints</strong> 🌱
+        </div>
+        <button class="menu-btn" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-profile desktop-only">
+            <span>Mi Perfil</span>
+            <div class="avatar-small">C</div>
+        </div>
+    </header>
+
+    <nav class="secondary-nav">
+        <ul class="sec-nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="ranking.html">Ranking</a></li>
+            <li><a href="recompensas.html">Canjes</a></li>
+            <li><a href="mapa.html">Mapa de Puntos</a></li>
+            <li><a href="minijuego.html">Aprende a Clasificar</a></li>
+            <li><a href="perfil.html">Mi perfil</a></li>
+        </ul>
+    </nav>
+
+    <main class="dash-main scan-main">
+        <div class="scan-header">
+            <h2>Escáner EcoUCV</h2>
+            <p>Apunta al código QR del tacho inteligente o al residuo.</p>
+        </div>
+
+        <section class="camera-container">
+            <div class="camera-viewfinder">
+                <div class="focus-box">
+                    <span class="corner corner-tl"></span>
+                    <span class="corner corner-tr"></span>
+                    <span class="corner corner-bl"></span>
+                    <span class="corner corner-br"></span>
+                    <div class="scan-laser" id="laser"></div>
+                </div>
+                
+                <p class="scan-hud-text">Buscando QR / Residuo...</p>
+            </div>
+        </section>
+
+        <section class="simulation-panel">
+            <p class="sim-title">⚙️ Panel de Simulación (Demostración):</p>
+            <div class="sim-actions">
+                <button class="filter-btn" onclick="triggerScan('qr')">📲 Escanear QR Tacho</button>
+                <button class="filter-btn" onclick="triggerScan('ia')">🤖 Detectar (IA)</button>
+            </div>
+        </section>
+
+        <div id="scan-result-modal" class="modal-overlay">
+            <div class="modal-card">
+                <div class="success-icon-wrapper">
+                    <span class="success-emoji">🎉</span>
+                </div>
+                <h3 id="result-title">¡Escaneo Exitoso!</h3>
+                
+                <div class="scan-details-box">
+                    <p id="result-desc">Detalles del depósito</p>
+                    <div class="points-badge" id="result-points">+0 pts</div>
+                </div>
+
+                <p class="result-educational-tip" id="result-tip">
+                    ¡Gracias por reciclar! Tu acción evita que el plástico contamine nuestro campus.
+                </p>
+
+                <div class="modal-actions" style="margin-top: 1.5rem;">
+                    <button class="btn-primary btn-sm btn-dynamic" onclick="closeScanModal()" style="width: 100%;">
+                        Aceptar y Continuar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Inicio</span>
+        </a>
+        <a href="ranking.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-text">Ranking</span>
+        </a>
+        <div class="nav-item scan-wrapper">
+            <a href="escaner.html" class="scan-btn scan-active">
+                <span class="scan-icon">📷</span>
+            </a>
+        </div>
+        <a href="recompensas.html" class="nav-item">
+            <span class="nav-icon">🎁</span>
+            <span class="nav-text">Canjes</span>
+        </a>
+        <a href="perfil.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Perfil</span>
+        </a>
+    </nav>
+
+    <script>
+        // Menú hamburguesa
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const secondaryNav = document.querySelector('.secondary-nav');
+
+            menuBtn.addEventListener('click', () => {
+                secondaryNav.classList.toggle('show');
+                menuBtn.classList.toggle('open');
+            });
+        });
+
+        // Lógica de simulación interactiva
+        const modal = document.getElementById('scan-result-modal');
+        const laser = document.getElementById('laser');
+        const resTitle = document.getElementById('result-title');
+        const resDesc = document.getElementById('result-desc');
+        const resPoints = document.getElementById('result-points');
+        const resTip = document.getElementById('result-tip');
+
+        function triggerScan(type) {
+            // Pausar animación de láser para simular congelamiento de captura
+            laser.style.animationPlayState = 'paused';
+
+            setTimeout(() => {
+                if (type === 'qr') {
+                    // Datos para simular escaneo del código QR en un contenedor físico
+                    resTitle.textContent = "¡Tacho Vinculado!";
+                    resDesc.innerHTML = "<strong>Estación:</strong> Pabellón A (Ingreso)<br><strong>Estado:</strong> Contenedor desbloqueado. Procede a depositar.";
+                    resPoints.textContent = "+50 pts";
+                    resTip.textContent = "💡 Tip EcoUCV: Deposita los envases totalmente vacíos y aplastados para maximizar el espacio del contenedor.";
+                } else if (type === 'ia') {
+                    // Datos para simular reconocimiento inteligente de objetos
+                    resTitle.textContent = "¡Residuo Identificado!";
+                    resDesc.innerHTML = "<strong>Material:</strong> Botella Plástica (PET)<br><strong>Acción:</strong> Segregación Correcta detectada.";
+                    resPoints.textContent = "+150 pts";
+                    resTip.textContent = "🌱 ¡Excelente! El plástico PET tarda más de 500 años en degradarse. Hoy le diste una segunda vida.";
+                }
+
+                // Desplegar el modal premium con el feedback
+                modal.classList.add('active-modal');
+            }, 400); // Pequeña latencia artificial para imitar el procesamiento de la IA
+        }
+
+        function closeScanModal() {
+            modal.classList.remove('active-modal');
+            // Reanudar el láser de la cámara para el siguiente escaneo
+            laser.style.animationPlayState = 'running';
+        }
+    </script>
+</body>
+</html>

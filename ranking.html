@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking - EcoUCV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="navbar">
+        <div class="logo">
+            <strong>EcoPoints</strong> 🌱
+        </div>
+        <button class="menu-btn" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-profile desktop-only">
+            <span>Mi Perfil</span>
+            <div class="avatar-small">C</div>
+        </div>
+    </header>
+
+    <nav class="secondary-nav">
+        <ul class="sec-nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="ranking.html" class="active">Ranking</a></li>
+            <li><a href="recompensas.html">Canjes</a></li>
+            <li><a href="mapa.html">Mapa de Puntos</a></li>
+            <li><a href="minijuego.html">Aprende a Clasificar</a></li>
+            <li><a href="perfil.html">Mi perfil</a></li>
+        </ul>
+    </nav>
+
+    <main class="dash-main ranking-main">
+        <div class="ranking-header">
+            <h2>Tabla de Posiciones</h2>
+            <p>Descubre quién lidera el cambio en la universidad.</p>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" id="btn-facultades" onclick="openTab('facultades')">Facultades</button>
+            <button class="tab-btn" id="btn-alumnos" onclick="openTab('alumnos')">Top Alumnos</button>
+        </div>
+
+        <div id="facultades" class="tab-content active-tab">
+            <ul class="ranking-list">
+                <li class="ranking-item top-1">
+                    <span class="rank-pos">🥇</span>
+                    <div class="rank-info">
+                        <h4>Ingeniería y Arquitectura</h4>
+                        <p>350 alumnos activos</p>
+                    </div>
+                    <span class="rank-pts">15,400 pts</span>
+                </li>
+                <li class="ranking-item top-2">
+                    <span class="rank-pos">🥈</span>
+                    <div class="rank-info">
+                        <h4>Ciencias de la Salud</h4>
+                        <p>280 alumnos activos</p>
+                    </div>
+                    <span class="rank-pts">12,100 pts</span>
+                </li>
+                <li class="ranking-item top-3">
+                    <span class="rank-pos">🥉</span>
+                    <div class="rank-info">
+                        <h4>Ciencias Empresariales</h4>
+                        <p>310 alumnos activos</p>
+                    </div>
+                    <span class="rank-pts">10,500 pts</span>
+                </li>
+                <li class="ranking-item">
+                    <span class="rank-pos">4</span>
+                    <div class="rank-info">
+                        <h4>Derecho y Humanidades</h4>
+                        <p>210 alumnos activos</p>
+                    </div>
+                    <span class="rank-pts">8,200 pts</span>
+                </li>
+            </ul>
+        </div>
+
+        <div id="alumnos" class="tab-content">
+            <ul class="ranking-list">
+                <li class="ranking-item top-1">
+                    <span class="rank-pos">🥇</span>
+                    <div class="rank-avatar">M</div>
+                    <div class="rank-info">
+                        <h4>María Fernanda Rojas</h4>
+                        <p>Arquitectura</p>
+                    </div>
+                    <span class="rank-pts">3,200 pts</span>
+                </li>
+                <li class="ranking-item top-2">
+                    <span class="rank-pos">🥈</span>
+                    <div class="rank-avatar">J</div>
+                    <div class="rank-info">
+                        <h4>José Luis Pérez</h4>
+                        <p>Ingeniería</p>
+                    </div>
+                    <span class="rank-pts">2,950 pts</span>
+                </li>
+                <li class="ranking-item top-3">
+                    <span class="rank-pos">🥉</span>
+                    <div class="rank-avatar">A</div>
+                    <div class="rank-info">
+                        <h4>Ana Silva</h4>
+                        <p>Ingeniería</p>
+                    </div>
+                    <span class="rank-pts">2,800 pts</span>
+                </li>
+                </ul>
+            
+            <div class="user-rank-card">
+                <span class="rank-pos">142</span>
+                <div class="rank-avatar" style="background-color: var(--white); color: var(--primary-green);">C</div>
+                <div class="rank-info">
+                    <h4>Tú (Carlos)</h4>
+                    <p>Ingeniería</p>
+                </div>
+                <span class="rank-pts">1,450 pts</span>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Inicio</span>
+        </a>
+        <a href="ranking.html" class="nav-item active">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-text">Ranking</span>
+        </a>
+        <div class="nav-item scan-wrapper">
+            <a href="escaner.html" class="scan-btn">
+                <span class="scan-icon">📷</span>
+            </a>
+        </div>
+        <a href="recompensas.html" class="nav-item">
+            <span class="nav-icon">🎁</span>
+            <span class="nav-text">Canjes</span>
+        </a>
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Perfil</span>
+        </a>
+    </nav>
+
+    <script>
+        // Funcionalidad del Menú Hamburguesa
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const secondaryNav = document.querySelector('.secondary-nav');
+
+            menuBtn.addEventListener('click', () => {
+                secondaryNav.classList.toggle('show');
+                menuBtn.classList.toggle('open');
+            });
+        });
+
+        // Funcionalidad de Pestañas (Tabs)
+        function openTab(tabName) {
+            // Ocultar todos los contenidos
+            let contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].style.display = "none";
+            }
+            // Quitar clase 'active' de todos los botones
+            let buttons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+            // Mostrar contenido actual y activar botón
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById("btn-" + tabName).classList.add("active");
+        }
+    </script>
+</body>
+</html>

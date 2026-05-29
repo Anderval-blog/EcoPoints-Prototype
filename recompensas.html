@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canjes - EcoUCV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="navbar">
+        <div class="logo">
+            <strong>EcoPoints</strong> 🌱
+        </div>
+        <button class="menu-btn" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-profile desktop-only">
+            <span>Mi Perfil</span>
+            <div class="avatar-small">C</div>
+        </div>
+    </header>
+
+    <nav class="secondary-nav">
+        <ul class="sec-nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="ranking.html">Ranking</a></li>
+            <li><a href="recompensas.html" class="active">Canjes</a></li>
+            <li><a href="mapa.html">Mapa de Puntos</a></li>
+            <li><a href="minijuego.html">Aprende a Clasificar</a></li>
+            <li><a href="perfil.html">Mi perfil</a></li>
+        </ul>
+    </nav>
+
+    <main class="dash-main rewards-main">
+        <section class="rewards-balance-card">
+            <div>
+                <p>Tus puntos disponibles</p>
+                <h2>1,450 <span>pts</span></h2>
+            </div>
+            <div class="balance-icon">🎁</div>
+        </section>
+
+<section class="categories-filter">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="estudios">Estudios</button>
+            <button class="filter-btn" data-filter="cafeteria">Cafetería</button>
+            <button class="filter-btn" data-filter="eco-merch">Eco-Merch</button>
+        </section>
+
+        <section class="products-grid">
+            <div class="product-card" data-category="estudios">
+                <div class="product-image">📓</div>
+                <div class="product-info">
+                    <span class="product-tag">Estudios</span>
+                    <h3>Cuaderno Universitario Eco</h3>
+                    <p class="product-price">500 pts</p>
+                    <button class="btn-primary btn-sm btn-dynamic" onclick="showRedeemModal('Cuaderno Universitario Eco', 500)">Canjear</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="cafeteria">
+                <div class="product-image">☕</div>
+                <div class="product-info">
+                    <span class="product-tag">Cafetería</span>
+                    <h3>Café Americano Grande</h3>
+                    <p class="product-price">350 pts</p>
+                    <button class="btn-primary btn-sm btn-dynamic" onclick="showRedeemModal('Café Americano Grande', 350)">Canjear</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="eco-merch">
+                <div class="product-image">🎒</div>
+                <div class="product-info">
+                    <span class="product-tag">Eco-Merch</span>
+                    <h3>Mochila de Tela EcoUCV</h3>
+                    <p class="product-price">1,200 pts</p>
+                    <button class="btn-primary btn-sm btn-dynamic" onclick="showRedeemModal('Mochila de Tela EcoUCV', 1200)">Canjear</button>
+                </div>
+            </div>
+
+            <div class="product-card bg-disabled" data-category="estudios">
+                <div class="product-image">🔋</div>
+                <div class="product-info">
+                    <span class="product-tag">Estudios</span>
+                    <h3>Cargador Portátil Solar</h3>
+                    <p class="product-price">2,500 pts</p>
+                    <button class="btn-secondary btn-sm" disabled style="width: 100%; padding: 0.5rem; border-radius: 10px; border:none; background:#e0e0e0; color:#888;">Faltan pts</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="redeem-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-icon">🎉</div>
+            <h3>¿Confirmar Canje?</h3>
+            <p id="modal-text">¿Estás seguro de que deseas canjear este producto?</p>
+            <div class="modal-actions">
+                <button class="btn-outline btn-sm" onclick="closeRedeemModal()">Cancelar</button>
+                <button class="btn-primary btn-sm" id="confirm-redeem-btn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Inicio</span>
+        </a>
+        <a href="ranking.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-text">Ranking</span>
+        </a>
+        <div class="nav-item scan-wrapper">
+            <a href="escaner.html" class="scan-btn">
+                <span class="scan-icon">📷</span>
+            </a>
+        </div>
+        <a href="recompensas.html" class="nav-item active">
+            <span class="nav-icon">🎁</span>
+            <span class="nav-text">Canjes</span>
+        </a>
+        <a href="perfil.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Perfil</span>
+        </a>
+    </nav>
+
+    <script>
+        // 1. Menú hamburguesa
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const secondaryNav = document.querySelector('.secondary-nav');
+
+            menuBtn.addEventListener('click', () => {
+                secondaryNav.classList.toggle('show');
+                menuBtn.classList.toggle('open');
+            });
+        });
+
+        // 2. Lógica del Modal de Canjes
+        const modal = document.getElementById('redeem-modal');
+        const modalText = document.getElementById('modal-text');
+        const confirmBtn = document.getElementById('confirm-redeem-btn');
+
+        function showRedeemModal(productName, points) {
+            modalText.innerHTML = `Vas a canjear <strong>${productName}</strong> por <strong>${points} pts</strong>.<br>Se generará un código QR para recogerlo en Bienestar Estudiantil.`;
+            modal.classList.add('active-modal');
+            
+            // Simular acción al confirmar
+            confirmBtn.onclick = () => {
+                confirmBtn.textContent = 'Procesando...';
+                setTimeout(() => {
+                    alert('¡Canje exitoso! Se ha enviado el cupón QR a tu perfil.');
+                    closeRedeemModal();
+                    confirmBtn.textContent = 'Confirmar';
+                }, 1200);
+            };
+        }
+
+        function closeRedeemModal() {
+            modal.classList.remove('active-modal');
+        } // <-- AQUÍ ESTABA EL ERROR: Ya cerramos correctamente la función del modal.
+
+        // 3. Lógica de Filtrado de Productos con animación
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Quitar clase activa de todos los botones y ponérsela al clickeado
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Obtener la categoría a filtrar
+                const filterValue = btn.getAttribute('data-filter');
+
+                // Mostrar/Ocultar tarjetas con transición
+                productCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    
+                    if (filterValue === 'all' || filterValue === cardCategory) {
+                        // Mostrar tarjeta
+                        card.classList.remove('hide');
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 50); // Pequeño retraso para activar la transición CSS
+                    } else {
+                        // Ocultar tarjeta
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.9)';
+                        setTimeout(() => {
+                            card.classList.add('hide');
+                        }, 300); // Espera a que termine la animación (0.3s)
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

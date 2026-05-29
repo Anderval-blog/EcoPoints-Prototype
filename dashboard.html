@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EcoUCV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="navbar">
+        <div class="logo">
+            <strong>EcoPoints</strong> 🌱
+        </div>
+        
+        <button class="menu-btn" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <div class="nav-profile desktop-only">
+            <span>Mi Perfil</span>
+            <div class="avatar-small">C</div>
+        </div>
+    </header>
+    
+
+    <nav class="secondary-nav">
+        <ul class="sec-nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="ranking.html">Ranking</a></li>
+            <li><a href="recompensas.html">Canjes</a></li>
+            <li><a href="mapa.html">Mapa de Puntos</a></li>
+            <li><a href="minijuego.html">Aprende a Clasificar</a></li>
+            <li><a href="perfil.html">Mi perfil</a></li>
+        </ul>
+    </nav>
+
+    <main class="dash-main">
+        <header class="dash-header">
+            <div class="user-greeting">
+                <h2>Hola, <strong>Carlos</strong> 👋</h2>
+                <p>Facultad de Ingeniería</p>
+            </div>
+            <div class="user-avatar mobile-only">
+                <span>C</span>
+            </div>
+        </header>
+
+        <section class="points-card">
+            <p>Tu saldo actual</p>
+            <h1>1,450 <span>pts</span></h1>
+            <a href="recompensas.html" class="btn-light">Canjear recompensas</a>
+        </section>
+
+        <section class="impact-grid">
+            <div class="impact-card">
+                <div class="icon">⚖️</div>
+                <h3>12.5</h3>
+                <p>Kilos reciclados</p>
+            </div>
+            <div class="impact-card">
+                <div class="icon">🌳</div>
+                <h3>3</h3>
+                <p>Árboles salvados</p>
+            </div>
+        </section>
+
+        <section class="recent-activity">
+            <div class="section-header">
+                <h3>Actividad Reciente</h3>
+                <a href="#">Ver todo</a>
+            </div>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <div class="activity-info">
+                        <span class="activity-icon">🥤</span>
+                        <div>
+                            <h4>Botella de plástico</h4>
+                            <p>Pabellón A - Hace 2 horas</p>
+                        </div>
+                    </div>
+                    <div class="activity-points positive">+15 pts</div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-info">
+                        <span class="activity-icon">📄</span>
+                        <div>
+                            <h4>Papel y Cartón</h4>
+                            <p>Biblioteca - Ayer</p>
+                        </div>
+                    </div>
+                    <div class="activity-points positive">+10 pts</div>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Inicio</span>
+        </a>
+        <a href="ranking.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-text">Ranking</span>
+        </a>
+        <div class="nav-item scan-wrapper">
+            <a href="escaner.html" class="scan-btn">
+                <span class="scan-icon">📷</span>
+            </a>
+        </div>
+        <a href="recompensas.html" class="nav-item">
+            <span class="nav-icon">🎁</span>
+            <span class="nav-text">Canjes</span>
+        </a>
+        <a href="perfil.html" class="nav-item active">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Perfil</span>
+        </a>
+    </nav>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const secondaryNav = document.querySelector('.secondary-nav');
+
+            menuBtn.addEventListener('click', () => {
+                // Alterna la clase 'show' para mostrar/ocultar el menú
+                secondaryNav.classList.toggle('show');
+                
+                // Alterna la clase 'open' para transformar las líneas en una X
+                menuBtn.classList.toggle('open');
+            });
+        });
+    </script>
+
+</body>
+</html>

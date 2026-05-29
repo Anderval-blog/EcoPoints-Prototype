@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Puntos - EcoUCV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="navbar">
+        <div class="logo">
+            <strong>EcoPoints</strong> 🌱
+        </div>
+        <button class="menu-btn" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-profile desktop-only">
+            <span>Mi Perfil</span>
+            <div class="avatar-small">C</div>
+        </div>
+    </header>
+
+    <nav class="secondary-nav">
+        <ul class="sec-nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="ranking.html">Ranking</a></li>
+            <li><a href="recompensas.html">Canjes</a></li>
+            <li><a href="mapa.html" class="active">Mapa de Puntos</a></li>
+            <li><a href="minijuego.html">Aprende a Clasificar</a></li>
+            <li><a href="perfil.html">Mi perfil</a></li>
+        </ul>
+    </nav>
+
+    <main class="dash-main map-main">
+        <div class="map-header">
+            <h2>Estaciones Ecológicas</h2>
+            <p>Encuentra el tacho inteligente más cercano.</p>
+        </div>
+
+        <section class="categories-filter">
+            <button class="filter-btn active" data-map-filter="all">Todos</button>
+            <button class="filter-btn" data-map-filter="plastico">♻️ Plástico</button>
+            <button class="filter-btn" data-map-filter="papel">📄 Papel</button>
+            <button class="filter-btn" data-map-filter="vidrio">🍾 Vidrio</button>
+        </section>
+
+        <section class="map-canvas-container">
+            <div class="map-canvas">
+                <div class="campus-building b-pabellona">Pabellón A</div>
+                <div class="campus-building b-pabellonb">Pabellón B</div>
+                <div class="campus-building b-cafeteria">Cafetería</div>
+                <div class="campus-building b-canchas">Losa Deportiva</div>
+
+                <button class="map-pin active-pin" style="top: 25%; left: 30%;" 
+                        data-type="plastico papel"
+                        data-name="Estación Pabellón A (Ingreso)" 
+                        data-capacity="42%" 
+                        data-materials="Plástico, Papel y Cartón"
+                        data-status="Disponible">
+                    📍
+                </button>
+
+                <button class="map-pin" style="top: 45%; left: 75%;" 
+                        data-type="plastico vidrio"
+                        data-name="Eco-Punto Cafetería Central" 
+                        data-capacity="88%" 
+                        data-materials="Botellas Plásticas y Vidrio"
+                        data-status="Casi Lleno">
+                    📍
+                </button>
+
+                <button class="map-pin" style="top: 70%; left: 25%;" 
+                        data-type="papel"
+                        data-name="Módulo Biblioteca - Pabellón B" 
+                        data-capacity="15%" 
+                        data-materials="Solo Papel y Archivos"
+                        data-status="Disponible">
+                    📍
+                </button>
+            </div>
+        </section>
+
+        <section class="map-info-card" id="map-info-card">
+            <div class="info-card-header">
+                <span class="status-badge" id="point-status">Disponible</span>
+                <span class="capacity-badge" id="point-capacity">42% de capacidad</span>
+            </div>
+            <h3 id="point-name">Estación Pabellón A (Ingreso)</h3>
+            <p class="point-desc">🎒 <strong>Acepta:</strong> <span id="point-materials">Plástico, Papel y Cartón</span></p>
+            
+            <button class="btn-primary btn-sm btn-dynamic" style="margin-top: 1rem;" onclick="simulateRoute()">
+                🚀 Cómo llegar (Simular Ruta)
+            </button>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Inicio</span>
+        </a>
+        <a href="ranking.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-text">Ranking</span>
+        </a>
+        <div class="nav-item scan-wrapper">
+            <a href="escaner.html" class="scan-btn">
+                <span class="scan-icon">📷</span>
+            </a>
+        </div>
+        <a href="recompensas.html" class="nav-item">
+            <span class="nav-icon">🎁</span>
+            <span class="nav-text">Canjes</span>
+        </a>
+        <a href="perfil.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Perfil</span>
+        </a>
+    </nav>
+
+    <script>
+        // Menú hamburguesa
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const secondaryNav = document.querySelector('.secondary-nav');
+
+            menuBtn.addEventListener('click', () => {
+                secondaryNav.classList.toggle('show');
+                menuBtn.classList.toggle('open');
+            });
+        });
+
+        // Lógica de Selección de Pines
+        const pins = document.querySelectorAll('.map-pin');
+        const cardName = document.getElementById('point-name');
+        const cardCapacity = document.getElementById('point-capacity');
+        const cardMaterials = document.getElementById('point-materials');
+        const cardStatus = document.getElementById('point-status');
+        const infoCard = document.getElementById('map-info-card');
+
+        pins.forEach(pin => {
+            pin.addEventListener('click', () => {
+                // Remover estado activo visual de otros pines
+                pins.forEach(p => p.classList.remove('active-pin'));
+                pin.classList.add('active-pin');
+
+                // Transición suave de datos en la tarjeta
+                infoCard.style.transform = 'translateY(10px)';
+                infoCard.style.opacity = '0.5';
+
+                setTimeout(() => {
+                    // Actualizar contenido dinámico
+                    cardName.textContent = pin.getAttribute('data-name');
+                    cardCapacity.textContent = `${pin.getAttribute('data-capacity')} lleno`;
+                    cardMaterials.textContent = pin.getAttribute('data-materials');
+                    
+                    const status = pin.getAttribute('data-status');
+                    cardStatus.textContent = status;
+
+                    // Cambiar color del badge según disponibilidad
+                    if(status === 'Casi Lleno') {
+                        cardStatus.style.backgroundColor = '#FFE0B2';
+                        cardStatus.style.color = '#E65100';
+                    } else {
+                        cardStatus.style.backgroundColor = 'var(--light-green)';
+                        cardStatus.style.color = 'var(--dark-green)';
+                    }
+
+                    infoCard.style.transform = 'translateY(0)';
+                    infoCard.style.opacity = '1';
+                }, 200);
+            });
+        });
+
+        // Lógica de Filtrado de Pines en el Mapa
+        const mapFilterBtns = document.querySelectorAll('[data-map-filter]');
+        
+        mapFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                mapFilterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-map-filter');
+
+                pins.forEach(pin => {
+                    const pinTypes = pin.getAttribute('data-type').split(' ');
+
+                    if (filterValue === 'all' || pinTypes.includes(filterValue)) {
+                        pin.style.display = 'flex';
+                        pin.style.opacity = '1';
+                        pin.style.transform = 'scale(1)';
+                    } else {
+                        pin.style.opacity = '0';
+                        pin.style.transform = 'scale(0)';
+                        setTimeout(() => { pin.style.display = 'none'; }, 200);
+                    }
+                });
+            });
+        });
+
+        function simulateRoute() {
+            alert('📍 ¡Ruta trazada! Sigue el sendero peatonal del Pabellón hacia el punto seleccionado.');
+        }
+    </script>
+</body>
+</html>

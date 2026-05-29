@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - EcoUCV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="navbar">
+        <div class="logo">
+            <strong>EcoPoints</strong> 🌱
+        </div>
+        <button class="menu-btn" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-profile desktop-only">
+            <span>Carlos Mendoza</span>
+            <div class="avatar-small">C</div>
+        </div>
+    </header>
+
+    <nav class="secondary-nav">
+        <ul class="sec-nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="ranking.html">Ranking</a></li>
+            <li><a href="recompensas.html">Canjes</a></li>
+            <li><a href="mapa.html">Mapa de Puntos</a></li>
+            <li><a href="minijuego.html">Aprende a Clasificar</a></li>
+            <li><a href="perfil.html" class="active" >Mi perfil</a></li>
+        </ul>
+    </nav>
+
+    <main class="dash-main profile-main">
+        
+        <section class="profile-card">
+            <div class="avatar-large">C</div>
+            <h2>Carlos Mendoza Silva</h2>
+            <p class="profile-student-id">💻 Ing. de Sistemas | Cód. 72045581</p>
+            <div class="profile-badge-tier">
+                🥇 Guardián Ecológico (Nivel 4)
+            </div>
+            <div class="profile-points-balance">
+                <strong>2,450</strong> <span class="pts-label">EcoPts Disponibles</span>
+            </div>
+        </section>
+
+        <h3 class="section-title">Tu Impacto Ambiental</h3>
+        <section class="profile-stats-grid">
+            <div class="p-stat-box">
+                <span class="p-stat-icon">🥤</span>
+                <span class="p-stat-num">48</span>
+                <span class="p-stat-desc">Botellas PET</span>
+            </div>
+            <div class="p-stat-box">
+                <span class="p-stat-icon">📄</span>
+                <span class="p-stat-num">12 kg</span>
+                <span class="p-stat-desc">Papel y Cartón</span>
+            </div>
+            <div class="p-stat-box">
+                <span class="p-stat-icon">🍾</span>
+                <span class="p-stat-num">9</span>
+                <span class="p-stat-desc">Envases Vidrio</span>
+            </div>
+            <div class="p-stat-box">
+                <span class="p-stat-icon">🎮</span>
+                <span class="p-stat-num">1,200</span>
+                <span class="p-stat-desc">Récord Trivia</span>
+            </div>
+        </section>
+
+        <h3 class="section-title">Mis Cupones QR Activos</h3>
+        <section class="profile-coupons-list">
+            <div class="coupon-item">
+                <div class="coupon-details">
+                    <h4>☕ 1 Café Americano Gratis</h4>
+                    <p>Lugar: Cafetería Central UCV</p>
+                    <span class="coupon-expiry">Vence: 15 Jun 2026</span>
+                </div>
+                <button class="btn-primary btn-sm btn-coupon" onclick="openQrModal('Café Americano Gratis', 'CAF-99214X')">
+                    👁️ Ver QR
+                </button>
+            </div>
+
+            <div class="coupon-item">
+                <div class="coupon-details">
+                    <h4>🎟️ ½ Beca en Taller Cultural</h4>
+                    <p>Lugar: Bienestar Estudiantil</p>
+                    <span class="coupon-expiry">Vence: 30 Jun 2026</span>
+                </div>
+                <button class="btn-primary btn-sm btn-coupon" onclick="openQrModal('½ Beca Taller Cultural', 'BEC-33412O')">
+                    👁️ Ver QR
+                </button>
+            </div>
+        </section>
+
+        <h3 class="section-title">Historial Reciente</h3>
+        <section class="profile-history-card">
+            <div class="history-row">
+                <span class="history-dot dot-green"></span>
+                <div class="history-info">
+                    <p class="history-action">Depósito Exitoso - Tacho Inteligente</p>
+                    <p class="history-date">Pabellón A • Hace 2 horas</p>
+                </div>
+                <span class="history-pts text-plus">+150 pts</span>
+            </div>
+            <div class="history-row">
+                <span class="history-dot dot-blue"></span>
+                <div class="history-info">
+                    <p class="history-action">Bono Eco-Clasificador (Minijuego)</p>
+                    <p class="history-date">Trivia Diaria • Ayer</p>
+                </div>
+                <span class="history-pts text-plus">+300 pts</span>
+            </div>
+            <div class="history-row">
+                <span class="history-dot dot-orange"></span>
+                <div class="history-info">
+                    <p class="history-action">Canje de Recompensa realizado</p>
+                    <p class="history-date">Descuento Cafetería • 26 May</p>
+                </div>
+                <span class="history-pts text-minus">-500 pts</span>
+            </div>
+        </section>
+    </main>
+
+    <div id="qr-coupon-modal" class="modal-overlay">
+        <div class="modal-card text-center">
+            <h3 id="qr-modal-title">Tu Cupón QR</h3>
+            <p class="qr-subtitle">Muéstralo en el punto de atención para reclamarlo.</p>
+            
+            <div class="qr-sim-container">
+                <div class="qr-sim-matrix">
+                    <div class="qr-corner-block top-left"></div>
+                    <div class="qr-corner-block top-right"></div>
+                    <div class="qr-corner-block bottom-left"></div>
+                    <div class="qr-inner-dots"></div>
+                </div>
+                <div class="qr-code-text" id="qr-serial-code">CÓDIGO: XXX-XXXXX</div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 1.5rem;">
+                <button class="btn-primary btn-sm btn-dynamic" style="width: 100%;" onclick="closeQrModal()">
+                    Cerrar Cupón
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Inicio</span>
+        </a>
+        <a href="ranking.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-text">Ranking</span>
+        </a>
+        <div class="nav-item scan-wrapper">
+            <a href="escaner.html" class="scan-btn">
+                <span class="scan-icon">📷</span>
+            </a>
+        </div>
+        <a href="recompensas.html" class="nav-item">
+            <span class="nav-icon">🎁</span>
+            <span class="nav-text">Canjes</span>
+        </a>
+        <a href="perfil.html" class="nav-item profile-nav-active">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Perfil</span>
+        </a>
+    </nav>
+
+    <script>
+        // Menú hamburguesa
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const secondaryNav = document.querySelector('.secondary-nav');
+
+            menuBtn.addEventListener('click', () => {
+                secondaryNav.classList.toggle('show');
+                menuBtn.classList.toggle('open');
+            });
+        });
+
+        // Lógica del Modal del QR
+        const qrModal = document.getElementById('qr-coupon-modal');
+        const qrTitle = document.getElementById('qr-modal-title');
+        const qrSerial = document.getElementById('qr-serial-code');
+
+        function openQrModal(title, serial) {
+            qrTitle.textContent = title;
+            qrSerial.textContent = `CÓDIGO: ${serial}`;
+            qrModal.classList.add('active-modal');
+        }
+
+        function closeQrModal() {
+            qrModal.classList.remove('active-modal');
+        }
+    </script>
+</body>
+</html>
